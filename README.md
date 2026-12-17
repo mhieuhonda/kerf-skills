@@ -1,8 +1,8 @@
-# Tre Skills
+# Kerf
 
 Bộ skills tiếng Việt cho AI agent, theo cấu trúc `<skill>/SKILL.md` chuẩn mà Claude Code, ZCode và các agent cùng chuẩn đều đọc được. Mỗi skill định hình một phần cách agent hành xử — từ cách giao tiếp với người dùng, quyết định kỹ thuật, đến cách viết code.
 
-Tên bộ lấy từ cây tre: mỗi skill là một đốt, đủ chắc để đứng riêng, đủ gắn kết để cả cây chịu tải tốt.
+Tên bộ lấy từ *kerf* — vệt cắt mà lưỡi cưa để lại trên vật liệu: rộng đúng phần cần thiết, không ăn vào vật liệu thừa. Cả bộ theo đúng tinh thần đó: hỏi đúng một câu khi cần, viết đúng đoạn code phải có, không thêm gì ngoài mức tối thiểu để hoạt động tốt.
 
 ## Skills trong bộ
 
