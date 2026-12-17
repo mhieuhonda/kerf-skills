@@ -1,39 +1,80 @@
-# Kerf
+<h1 align="center">Kerf</h1>
 
-Bộ skills tiếng Việt cho AI agent, theo cấu trúc `<skill>/SKILL.md` chuẩn mà Claude Code, ZCode và các agent cùng chuẩn đều đọc được. Mỗi skill định hình một phần cách agent hành xử — từ cách giao tiếp với người dùng, quyết định kỹ thuật, đến cách viết code.
+<p align="center">
+  <b>Bộ skills tiếng Việt cho AI agent biết làm vừa đủ và làm cho đúng.</b>
+</p>
 
-Tên bộ lấy từ *kerf* — vệt cắt mà lưỡi cưa để lại trên vật liệu: rộng đúng phần cần thiết, không ăn vào vật liệu thừa. Cả bộ theo đúng tinh thần đó: hỏi đúng một câu khi cần, viết đúng đoạn code phải có, không thêm gì ngoài mức tối thiểu để hoạt động tốt.
+<p align="center">
+  <a href="#triết-lí">Triết lí</a> &nbsp;·&nbsp;
+  <a href="#cài-đặt">Cài đặt</a> &nbsp;·&nbsp;
+  <a href="#viết-thêm-skill">Viết thêm skill</a>
+</p>
 
-## Skills trong bộ
+<br>
 
-| Skill | Tác dụng | Dùng khi |
-|-------|----------|----------|
-| [stack-autopilot](skills/stack-autopilot/SKILL.md) | Agent tự quyết tech stack và kiến trúc cho người dùng không rành kỹ thuật — sau khi xin phép đúng một câu; tự tra phiên bản mới nhất khi tech stack được nêu mà không kèm phiên bản. | Khởi động dự án, người dùng nhờ chọn công nghệ giúp. |
-| [lean-code](skills/lean-code/SKILL.md) | Viết code tối giản mà vẫn chất lượng: ưu tiên dùng lại codebase, thư viện chuẩn, tính năng gốc của nền tảng, dependency đã có; giữ nguyên validate ở ranh giới tin cậy, xử lý lỗi, bảo mật và accessibility. | Viết hoặc review code. |
+## Triết lí
+
+> **Cắt đúng chỗ, chừa đúng phần.**
+>
+> Mỗi câu hỏi, mỗi dòng code, mỗi thư viện kéo thêm đều có giá. Chỉ chi khi đáng.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Vừa đủ</h3>
+      Làm trọn việc được giao. Thứ gì không phục vụ việc đó thì bỏ.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Tự lo phần tự lo được</h3>
+      Chỉ hỏi khi câu trả lời nằm ở người dùng và làm thay đổi kết quả.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Đo trước khi cắt</h3>
+      Đọc cái đang có, kiểm tra cái chưa chắc, rồi mới làm.
+    </td>
+    <td width="50%" valign="top">
+      <h3>Giữ phần chịu lực</h3>
+      Gọn tới đâu cũng không đánh đổi tính đúng đắn, an toàn và trung thực.
+    </td>
+  </tr>
+</table>
+
+<br>
 
 ## Cài đặt
 
-Clone repo và sao chép skill cần dùng vào thư mục skills của agent:
-
 ```bash
-git clone https://github.com/mhieuhonda/skills.git
-cp -r skills/<ten-skill> <thu-muc-skills-cua-agent>
+git clone https://github.com/mhieuhonda/kerf-skills.git kerf
+cp -r kerf/skills/<ten-skill> <thu-muc-skills-cua-agent>
 ```
 
-Vài vị trí thường gặp:
+| Agent | Đặt skill vào |
+|---|---|
+| **Claude Code**, mọi project | `~/.claude/skills/` |
+| **Claude Code**, một project | `<project>/.claude/skills/` |
+| **ZCode** và agent cùng chuẩn | `skills/` của project |
 
-- **Claude Code** — `~/.claude/skills/` (mọi project) hoặc `<project>/.claude/skills/` (riêng project đó)
-- **ZCode và agent cùng chuẩn** — thư mục `skills/` của project
+Chép xong là dùng được. Agent tự kích hoạt skill khi gặp đúng tình huống.
 
-Sau khi sao chép, agent tự nhận skill qua `description` trong frontmatter và kích hoạt khi tình huống khớp.
+<br>
 
-## Quy ước viết skill
+## Viết thêm skill
 
-- Thư mục `skills/<ten-skill>/SKILL.md`; tên skill tiếng Anh, viết thường, dùng gạch nối.
-- Frontmatter YAML gồm `name` và `description`; `description` tiếng Việt, nêu rõ skill làm gì và khi nào agent nên kích hoạt.
-- Nội dung tiếng Việt, đi thẳng vào hành vi agent cần thay đổi, không giải thích lại những gì agent vốn đã biết.
-- Độ dài vừa phải — đủ để agent làm đúng, không hơn.
+<details>
+<summary><b>Xem quy ước</b></summary>
+<br>
 
-## Tác giả
+- Đặt tại `skills/<ten-skill>/SKILL.md`. Tên tiếng Anh, viết thường, dùng gạch nối.
+- Frontmatter YAML gồm `name` và `description`. Phần `description` viết tiếng Việt, nói rõ skill làm gì và khi nào nên kích hoạt.
+- Nội dung đi thẳng vào hành vi agent cần thay đổi, không giảng lại điều agent đã biết.
+- Đủ dài để agent làm đúng, không hơn.
 
-[mhieuhonda](https://github.com/mhieuhonda)
+</details>
+
+<br>
+
+<p align="center">
+  <sub>Làm bởi <a href="https://github.com/mhieuhonda">mhieuhonda</a></sub>
+</p>
