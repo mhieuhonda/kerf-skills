@@ -76,7 +76,7 @@ RULES = [
        r"-\d{3}(?:/\d+)?\b"]),
     R("CMP-06", "Một bán kính, một bóng cho mọi thứ (gợi ý)",
       [r"\brounded-(?:2xl|3xl)\b", r"\bshadow-(?:lg|xl|2xl)\b"], 8),
-    R("CMP-07", "Bỏ focus ring (kiểm tra có kiểu thay thế)",
+    R("CMP-07", "Bỏ focus ring (gợi ý)",
       [r"(?<!focus:)(?<!focus-visible:)\boutline-none\b(?![^\n]*focus)",
        r"outline:\s*(?:none|0)\b"]),
 
@@ -110,7 +110,7 @@ RULES = [
       [r"lorem ipsum", r"\bjohn doe\b|\bjane doe\b",
        r"feature (?:one|two|three|1|2|3)\b",
        r"your (?:company|name|logo) here", r"\bacme(?: inc| corp)?\b"]),
-    R("COP-04", "Bằng chứng xã hội (kiểm tra có thật)",
+    R("COP-04", "Bằng chứng xã hội bịa (gợi ý)",
       [r"testimonial", r"trusted by|loved by|được tin dùng|được tin tưởng",
        r"★{4,}|⭐{3,}"]),
     R("COP-05", "Kiểu câu \"không phải X, mà là Y\"",
