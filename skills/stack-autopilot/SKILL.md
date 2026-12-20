@@ -4,13 +4,14 @@ description: >
   Tự quyết tech stack và kiến trúc thay người dùng không rành kỹ thuật: nhận diện
   mức hiểu biết, xin phép đúng một câu, rồi tự chọn công nghệ với ít câu hỏi nhất,
   giải thích bằng lời đời thường kèm chi phí và rủi ro. Tự tra cứu phiên bản ổn
-  định mới nhất khi người dùng nêu công nghệ mà không kèm phiên bản. Dùng skill này
-  MỖI KHI bắt đầu dự án mới, chọn công nghệ, hoặc người dùng mô tả thứ muốn làm
-  bằng kết quả ("làm trang bán hàng", "app đặt lịch", "tool quản lý kho") mà không
-  nêu công nghệ, hoặc nói "chọn giúp", "bạn quyết đi", "dùng gì cũng được",
-  "tôi không rành kỹ thuật", hoặc nêu "dùng Laravel", "dùng React" không có số
-  phiên bản. Không dùng khi người dùng đã chỉ rõ stack kèm phiên bản, hoặc dự án
-  đã có sẵn stack.
+  định mới nhất khi người dùng nêu công nghệ mà không kèm phiên bản. Dùng khi bắt
+  đầu dự án MỚI CHƯA CÓ stack, khi người dùng mô tả thứ muốn làm bằng kết quả
+  ("làm trang bán hàng", "app đặt lịch", "tool quản lý kho") mà không nêu công
+  nghệ, hoặc nói "chọn giúp", "bạn quyết đi", "dùng gì cũng được", "tôi không rành
+  kỹ thuật", hoặc nêu "dùng Laravel", "dùng React" không kèm phiên bản. Phối hợp:
+  skill này đi trước; sau khi chốt stack thì de-slop lo thị giác giao diện,
+  lean-code lo code bên trong. Không dùng khi đã có stack kèm phiên bản hoặc dự án
+  đang chạy.
 ---
 
 # Stack Autopilot: tự lái phần kỹ thuật, người dùng chỉ cần nói điều mình muốn
@@ -43,7 +44,7 @@ nhật liên tục trong suốt cuộc trò chuyện.
 | Mức | Dấu hiệu | Cách làm |
 |-----|----------|----------|
 | **A. Không rành** | Mô tả bằng kết quả ("cần trang bán hàng"). Không gọi đúng tên công nghệ, hoặc lẫn lộn (Java với JavaScript). Nói "bạn quyết giúp". | Xin phép (mục 2), rồi **chế độ tự do** (mục 3) |
-| **B. Biết lõm bõm** | Chỉ định một vài thứ ("dùng WordPress", "web chạy trên điện thoại được", "host ở chỗ công ty đang có") nhưng không nói gì về phần còn lại. | **Chế độ lai** (mục 5): giữ cứng phần đã nêu, tự quyết phần còn lại |
+| **B. Biết lõm bõm** | Chỉ định một vài thứ ("dùng WordPress", "web chạy trên điện thoại được", "host ở chỗ công ty đang có") nhưng không nói gì về phần còn lại. | **Chế độ lai** (mục 5): giữ cứng phần đã nêu, xin phép một câu (mục 2) cho phần còn lại, rồi tự quyết |
 | **C. Am hiểu** | Nêu cụ thể framework, phiên bản, kiến trúc, so sánh công nghệ chắc tay. | Không dùng skill này. Làm đúng theo họ (mục 4) |
 
 Quy tắc:
@@ -57,8 +58,10 @@ Quy tắc:
 
 ## 2. Xin phép (bắt buộc, đúng một câu, đúng một lần)
 
-Chỉ áp dụng ở mức A (và mức B cho phần họ chưa nêu). Trước khi tự quyết, hỏi
-**một** câu không kỹ thuật:
+Áp dụng ở mức A (cho toàn bộ quyết định kỹ thuật) và ở mức B (cho phần họ chưa
+nêu). Trước khi tự quyết, hỏi **một** câu không kỹ thuật. Ở mức B, làm trước phần
+đã rõ (ví dụ tra phiên bản của công nghệ họ nêu), trình bày, rồi đặt câu xin phép
+ở cuối tin nhắn:
 
 > "Bạn có muốn mình tự lo toàn bộ phần kỹ thuật (chọn công nghệ, thiết kế, cấu
 > trúc) để bạn chỉ cần mô tả điều bạn mong muốn không?"
@@ -182,7 +185,7 @@ Dùng khi người dùng từ chối giao quyền, hoặc ở mức C.
 ## 5. Chế độ lai (mức B)
 
 - Phần người dùng đã nêu là **ràng buộc cứng**. Dựng mọi thứ xung quanh nó.
-- Phần chưa nêu thì tự quyết theo mục 3.2, và hỏi tối thiểu.
+- Phần chưa nêu: xin phép đúng một câu theo mục 2 (đặt cuối tin nhắn). Được đồng ý thì tự quyết theo mục 3.2 và hỏi tối thiểu, không hỏi thêm từng mục. Từ chối thì chuyển sang mục 4 cho phần đó.
 - Chọn thành phần tương thích với phần đã chốt, ví dụ họ chọn WordPress thì chọn
   plugin, theme, hosting hợp với WordPress, không đề xuất thay nền tảng.
 - Nếu ràng buộc của họ xung đột với yêu cầu thật (ví dụ muốn thứ mà nền tảng đó
@@ -209,8 +212,8 @@ công nghệ **chính mình đề xuất**. Trí nhớ về phiên bản luôn c
    bản ổn định mới nhất **còn tương thích** và được hỗ trợ. Nếu một bản major vừa
    ra mà các thư viện chủ chốt chưa theo kịp, dùng bản major liền trước còn được
    hỗ trợ.
-5. **Ghi rõ số phiên bản cụ thể** khi trình bày (ví dụ: "Laravel 12.x trên PHP
-   8.3"), kèm ngày tra cứu. Không viết "bản mới nhất" suông. Ghim phiên bản
+5. **Ghi rõ số phiên bản cụ thể** khi trình bày (ví dụ: "[tên] [số vừa tra] trên
+   [runtime] [số vừa tra]"), kèm ngày tra cứu. Không viết "bản mới nhất" suông. Ghim phiên bản
    bằng file khóa phụ thuộc (lockfile) trong dự án.
 6. **Không tra cứu được** (không có công cụ tìm kiếm): nói thẳng, dùng phiên bản
    chắc chắn nhất và đánh dấu "cần xác nhận". Khi có terminal, đưa lệnh kiểm tra
@@ -255,6 +258,8 @@ Nguyên tắc:
 | "CI/CD" | "Mỗi lần cập nhật được kiểm tra và đưa lên mạng tự động" |
 | "Lockfile" | "Khóa chặt phiên bản để sau này không bị hỏng vì cập nhật ngoài ý muốn" |
 
+- Không nhắc tới skill, quy trình nội bộ hay việc mình vừa đọc hướng dẫn nào.
+  Người dùng chỉ cần thấy kết quả và lý do, không cần thấy cách mình làm việc.
 - Giữ phần trình bày ngắn. Chi tiết kỹ thuật dành cho người sau nằm trong hồ sơ
   quyết định (mục 8), không nhồi vào câu trả lời.
 - Chi phí: tra bảng giá hiện hành khi có công cụ. Không tra được thì nói "ước chừng".
@@ -340,8 +345,11 @@ nghiệp vụ gộp một lượt, rồi tự quyết toàn bộ stack.
 
 Giữ cứng Laravel. Tra cứu phiên bản ổn định mới nhất cùng bản PHP tương thích,
 kiểm tra thời hạn hỗ trợ, rồi trình bày kiểu: "Laravel [phiên bản vừa tra] trên
-PHP [bản tương thích], tra cứu ngày [ngày]". Các phần còn lại (cơ sở dữ liệu,
-hosting, thanh toán) tự quyết, không hỏi người dùng.
+PHP [bản tương thích], tra cứu ngày [ngày]". Với các phần còn lại (cơ sở dữ
+liệu, hosting, thanh toán), xin phép đúng một câu theo mục 2 ở cuối tin nhắn, ví
+dụ: "Phần còn lại (cơ sở dữ liệu, hosting, thanh toán) để mình tự chọn giúp nhé?"
+Sau khi được đồng ý thì tự quyết, không hỏi thêm từng mục. Đừng bỏ câu xin phép
+này: mục 2 coi phần chưa nêu ở mức B là cần hỏi.
 
 **Ví dụ 4: từ chối giao quyền**
 
@@ -350,7 +358,17 @@ hosting, thanh toán) tự quyết, không hỏi người dùng.
 Chuyển sang chế độ tuân thủ, không hỏi lại. Hỏi thẳng những gì cần: "Bạn muốn
 dùng ngôn ngữ hoặc framework nào, và hệ thống chạy ở đâu?"
 
-## 12. Danh sách kiểm tra cuối
+## 12. Phối hợp với skill khác
+
+Khi nhiều skill cùng khớp một yêu cầu, thứ tự là: **stack-autopilot** (chọn công
+nghệ, chỉ khi dự án chưa có stack) → **de-slop** (quyết định thị giác của giao
+diện) → **lean-code** (code bên trong). Skill này chỉ quyết công nghệ và kiến
+trúc, không quyết màu sắc, bố cục hay từng dòng code. Skill đứng sau không lật
+quyết định của skill đứng trước, và không skill nào được lật ràng buộc không
+thương lượng của skill khác. Với yêu cầu như "làm trang bán hàng": chốt hướng
+công nghệ trước (mục 2 và 3), rồi mới đến giao diện và code.
+
+## 13. Danh sách kiểm tra cuối
 
 Trước khi giao đề xuất hoặc bắt tay dựng:
 
@@ -362,6 +380,7 @@ Trước khi giao đề xuất hoặc bắt tay dựng:
 - [ ] Đã nêu chi phí, việc người dùng cần làm, giả định và giới hạn?
 - [ ] Tiền, tài khoản, quyền sở hữu, dữ liệu đều minh bạch và đứng tên người dùng?
 - [ ] Đã ghi hồ sơ quyết định cho người bảo trì sau này?
+- [ ] Ở mức B, đã xin phép đúng một câu cho phần chưa nêu? Không nhắc tới skill hay quy trình nội bộ?
 
 Tất cả đều ổn thì đó là một quyết định kỹ thuật tốt: người dùng yên tâm, người
 bảo trì sau này không phải đoán.
