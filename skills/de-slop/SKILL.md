@@ -3,15 +3,15 @@ name: de-slop
 description: >
   Khử "AI slop" trong giao diện: thay các mặc định thị giác (gradient tím, ba
   card đều nhau, Inter toàn trang, emoji làm icon, hero căn giữa kèm hai nút)
-  bằng quyết định có lí do, truy được về nội dung thật của trang. Dùng skill này
-  MỖI KHI tạo mới, sửa, thiết kế lại hoặc review bất kỳ UI nào: landing page,
-  dashboard, app, component, form, email hay slide dạng HTML. Kích hoạt kể cả
-  khi người dùng chỉ nói "làm đẹp lên", "nhìn generic quá", "cho đỡ giống AI",
-  "redesign", "polish giao diện", hoặc chỉ nhờ dựng một trang mà không nhắc đến
-  thiết kế. Gồm quy trình 6 bước (đọc cái đã có, định hướng, chốt token, dựng,
-  soi bảng dấu hiệu, kiểm trước khi giao), script quét và đo tương phản, cùng
-  sàn chất lượng không thương lượng (WCAG AA, bàn phím, reduced-motion, 375px).
-  Không dùng cho bug logic, backend hay API.
+  bằng quyết định có lí do, truy được về nội dung thật của trang. Dùng khi tạo
+  mới, sửa, thiết kế lại hoặc review phần GIAO DIỆN (landing page, dashboard,
+  app, component, form, slide HTML), kể cả khi người dùng chỉ nói "làm đẹp lên",
+  "nhìn generic quá", "cho đỡ giống AI", "redesign". Gồm quy trình 6 bước, script
+  quét dấu hiệu và đo tương phản, sàn chất lượng không thương lượng (WCAG AA,
+  bàn phím, reduced-motion, 375px). Phối hợp: dự án chưa có stack thì
+  stack-autopilot chọn công nghệ trước, de-slop chỉ quyết phần thị giác; code
+  logic thuộc lean-code. Không dùng cho bug logic, backend, API, email HTML hay
+  câu hỏi không liên quan giao diện.
 ---
 
 # Khử AI slop trong giao diện
@@ -25,17 +25,25 @@ Hai hệ quả:
 
 ## Khi có xung đột, thứ tự thắng
 
-1. Lời người dùng. Họ chỉ định rõ một màu, một font, một kiểu, kể cả kiểu nằm trong bảng dấu hiệu, thì làm đúng như vậy và không phản biện.
+1. Lời người dùng. Họ chỉ định rõ một màu, một font, một kiểu, kể cả kiểu nằm trong bảng dấu hiệu, thì làm đúng như vậy và không phản biện. Ngoại lệ duy nhất: lựa chọn phá sàn chất lượng (xem câu cuối file).
 2. Quyết định đã có chủ trong project: design system, token, brand guideline, component library, logo. Dùng lại. Skill này chỉ quyết phần còn trống.
 3. Sàn chất lượng ở cuối file.
 4. Skill này.
+
+## Phối hợp với skill khác
+
+Khi nhiều skill cùng khớp một yêu cầu, thứ tự là: **stack-autopilot** (chọn công nghệ, chỉ khi dự án chưa có stack) → **de-slop** (thị giác của giao diện) → **lean-code** (code bên trong).
+
+- de-slop chỉ quyết phần thị giác và nội dung giao diện. Không chọn framework, database hay kiến trúc. Chưa có stack mà yêu cầu nhỏ (một trang, một component) thì dùng công nghệ đơn giản nhất đáp ứng được, đừng chặn công việc.
+- Logic bên trong component (xử lý dữ liệu, gọi API, validate) theo lean-code.
+- Không skill nào lật ràng buộc không thương lượng của skill khác. Sàn chất lượng ở đây và "bốn thứ không cắt" của lean-code cùng được giữ. Phần accessibility trùng nhau thì giữ yêu cầu chặt hơn.
 
 ## Chọn mức chạy
 
 | Việc | Chạy |
 | --- | --- |
 | Trang hoặc app mới, thiết kế lại | bước 0 đến 5 |
-| Sửa một component hoặc một khu vực | bước 0, rồi 3 đến 5 trên phần đụng đến; giữ nguyên quyết định trục của trang |
+| Sửa một component hoặc một khu vực | bước 0, rồi 3 đến 5 trên phần đụng đến; giữ nguyên quyết định trục của trang. Thấy slop ngoài phần được nhờ thì ghi một dòng trong báo cáo, không tự sửa |
 | Chỉ review | bước 0, 4, rồi trả báo cáo theo mẫu; không tự sửa nếu không được nhờ |
 
 ## Bước 0. Đọc cái đang có
@@ -72,7 +80,7 @@ Mỗi quyết định qua ba phép thử:
 
 1. Neo nội dung. Lí do chỉ tay vào một chi tiết cụ thể của trang này. "Vì đây là sản phẩm AI" không phải lí do. "Vì trang bán phụ tùng cũ, khách là thợ máy" mới là.
 2. Đổi nội dung. Thay sản phẩm bằng một sản phẩm khác hẳn. Trục nào vẫn đứng nguyên thì trục đó chưa phục vụ nội dung.
-3. Phân biệt quy ước. Link xanh, đỏ là lỗi là quy ước người dùng đã quen, dùng được. Slop là thiếu quyết định, không phải theo quy ước.
+3. Phân biệt quy ước. Link màu xanh, màu đỏ cho lỗi là quy ước người dùng đã quen, dùng được. Slop là thiếu quyết định, không phải theo quy ước.
 
 Rồi soi cả kế hoạch: nhận một brief cùng loại nhưng khác tên, kế hoạch này có ra y hệt không? Ra y hệt thì sửa phần đó, và nói đã đổi gì, vì sao.
 
@@ -84,7 +92,7 @@ Không đưa được lí do thì dừng, đọc lại bước 1 hoặc hỏi. C
 - Dựng thứ đáng nhớ trước, rồi mới đến phần xung quanh.
 - Đưa nội dung thật vào ngay từ đầu. Copy là một phần của thiết kế: CTA nói đúng việc ("Lưu thay đổi", không phải "Gửi"), một hành động giữ một tên xuyên suốt luồng, lỗi nói chuyện gì xảy ra và cách sửa, không xin lỗi, không "Oops".
 - Coi chừng specificity CSS: selector theo class và theo element dễ triệt tiêu nhau, nhất là padding và margin giữa các section. Giữ một nguồn duy nhất cho khoảng cách.
-- Nội dung tiếng Việt: đọc nhóm VIE trong bảng dấu hiệu trước khi chốt font và line-height.
+- Nội dung tiếng Việt: đọc nhóm VIE trong `references/tells.md` trước khi chốt font và line-height.
 
 ## Bước 4. Soi bảng dấu hiệu
 
@@ -102,7 +110,7 @@ Cột "Thoát" là hướng gợi ý, không phải công thức. Cách thoát m
 - Truy nguồn: với mỗi element hỏi "vì sao ở đây, vì sao thế này". Câu trả lời "vì trang nào cũng có" là slop.
 - Bỏ bớt một món: tìm một thứ trang trí không phục vụ gì và cắt đi.
 - Nhìn bằng mắt nếu render được: chụp ở 375px và 1280px, xem tổng thể. Đọc code không thấy nhịp lệch, nhìn trang thấy ngay.
-- Chạy `python scripts/contrast.py <chữ> <nền> [<nền khác>...]` cho mọi cặp chữ và nền đã chọn. Gradient thì đưa vào từng điểm dừng.
+- Đo tương phản bằng `python scripts/contrast.py '<chữ>' '<nền>' ['<nền khác>'...]` cho **từng cặp** chữ và nền đã chốt ở bước 2. Liệt kê đủ bảng cặp, kể cả cặp phụ (caption, nhãn nhỏ, placeholder, chữ trên ảnh, viền focus), không chỉ cặp chính. Gradient thì đưa vào từng điểm dừng. Cặp nào trượt thì sửa token rồi đo lại, không chỉ ghi chú. Trên shell phải bọc mã màu bằng nháy đơn vì dấu `#` mở comment. Không chạy được script thì tính tay bằng công thức luminance của WCAG và nói rõ là tính tay.
 - Đối chiếu sàn chất lượng bên dưới.
 
 ## Mẫu báo cáo khi review
@@ -125,7 +133,4 @@ Sự tự do ở trên không được mua bằng những thứ này:
 4. Dùng tốt ở 375px, không cuộn ngang. Đích chạm tối thiểu 24×24px, nút chính trên cảm ứng nên 44px.
 5. Nội dung thật, hoặc placeholder được đánh dấu rõ là placeholder.
 
-Xung đột với phong cách thì đổi phong cách, không đổi sàn. Riêng khi người
-dùng chỉ định rõ một lựa chọn phá sàn (ví dụ màu không đủ tương phản): nêu một
-câu về vấn đề, đưa một biến thể đạt chuẩn gần nhất, rồi làm theo quyết định
-cuối của họ.
+Xung đột với phong cách thì đổi phong cách, không đổi sàn. Riêng khi người dùng chỉ định rõ một lựa chọn phá sàn (ví dụ màu chữ không đủ tương phản): làm đúng yêu cầu, nêu đúng một câu về vấn đề, đưa một biến thể đạt chuẩn gần nhất, rồi theo quyết định cuối của họ. Không phản biện lần hai.
