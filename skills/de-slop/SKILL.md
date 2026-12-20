@@ -1,10 +1,17 @@
 ---
 name: de-slop
 description: >
-  Khử AI slop trong giao diện: thay các mặc định thị giác (gradient tím, ba
-  card đều nhau, Inter toàn trang, emoji làm icon) bằng quyết định có lí do,
-  suy ra từ nội dung. Dùng khi tạo mới, sửa, thiết kế lại hoặc review UI, kể cả
-  khi chỉ nghe "làm đẹp lên" hay "cho đỡ giống AI". Không dùng cho bug logic.
+  Khử "AI slop" trong giao diện: thay các mặc định thị giác (gradient tím, ba
+  card đều nhau, Inter toàn trang, emoji làm icon, hero căn giữa kèm hai nút)
+  bằng quyết định có lí do, truy được về nội dung thật của trang. Dùng skill này
+  MỖI KHI tạo mới, sửa, thiết kế lại hoặc review bất kỳ UI nào: landing page,
+  dashboard, app, component, form, email hay slide dạng HTML. Kích hoạt kể cả
+  khi người dùng chỉ nói "làm đẹp lên", "nhìn generic quá", "cho đỡ giống AI",
+  "redesign", "polish giao diện", hoặc chỉ nhờ dựng một trang mà không nhắc đến
+  thiết kế. Gồm quy trình 6 bước (đọc cái đã có, định hướng, chốt token, dựng,
+  soi bảng dấu hiệu, kiểm trước khi giao), script quét và đo tương phản, cùng
+  sàn chất lượng không thương lượng (WCAG AA, bàn phím, reduced-motion, 375px).
+  Không dùng cho bug logic, backend hay API.
 ---
 
 # Khử AI slop trong giao diện
@@ -118,4 +125,7 @@ Sự tự do ở trên không được mua bằng những thứ này:
 4. Dùng tốt ở 375px, không cuộn ngang. Đích chạm tối thiểu 24×24px, nút chính trên cảm ứng nên 44px.
 5. Nội dung thật, hoặc placeholder được đánh dấu rõ là placeholder.
 
-Xung đột với phong cách thì đổi phong cách, không đổi sàn.
+Xung đột với phong cách thì đổi phong cách, không đổi sàn. Riêng khi người
+dùng chỉ định rõ một lựa chọn phá sàn (ví dụ màu không đủ tương phản): nêu một
+câu về vấn đề, đưa một biến thể đạt chuẩn gần nhất, rồi làm theo quyết định
+cuối của họ.
