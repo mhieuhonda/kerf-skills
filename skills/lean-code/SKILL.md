@@ -1,17 +1,18 @@
 ---
 name: lean-code
 description: >
-  Triết lý và quy trình viết mã nguồn tối giản nhưng đẳng cấp production: ít code
-  nhất, rõ nghĩa nhất, an toàn nhất. Dùng skill này MỖI KHI viết, sửa, refactor,
-  review, debug hoặc thiết kế bất kỳ đoạn code nào, kể cả khi người dùng chỉ nói
-  "viết hàm", "thêm tính năng", "fix bug", "tối ưu", "dọn code", "review PR",
-  "có nên cài thư viện X không", "code này dài quá", hoặc yêu cầu một đoạn script
-  nhỏ. Skill áp dụng thang quyết định 8 bậc (xóa bỏ, tái sử dụng codebase, thư viện
-  chuẩn, tính năng nền tảng, dependency đã cài, một dòng, dependency mới có kiểm
-  định, viết tối thiểu), cổng kiểm duyệt dependency, quy tắc comment, nhận diện
-  over-engineering, và bốn nguyên tắc KHÔNG BAO GIỜ cắt: validate ở ranh giới tin
-  cậy, xử lý lỗi chống mất dữ liệu, bảo mật, accessibility. Kích hoạt kể cả khi
-  người dùng không nhắc đến "tối giản".
+  Nguyên tắc viết mã tối giản nhưng đẳng cấp production: ít code nhất, rõ nghĩa
+  nhất, an toàn nhất. Dùng khi viết, sửa, refactor, review hoặc debug CODE (hàm,
+  module, script, query), kể cả khi người dùng chỉ nói "viết hàm", "thêm tính
+  năng", "fix bug", "tối ưu", "dọn code", "review PR", "có nên cài thư viện X
+  không", "code này dài quá". Gồm thang quyết định 8 bậc (xóa bỏ, tái dùng
+  codebase, thư viện chuẩn, tính năng nền tảng, dependency đã cài, một dòng,
+  dependency mới có kiểm định, viết tối thiểu), quy tắc comment, và bốn thứ KHÔNG
+  BAO GIỜ cắt: validate ở ranh giới tin cậy, xử lý lỗi chống mất dữ liệu, bảo mật,
+  accessibility. Phối hợp: chọn tech stack cho dự án chưa có công nghệ thuộc
+  stack-autopilot, quyết định thẩm mỹ giao diện thuộc de-slop; lean-code lo phần
+  code bên trong. Không dùng cho câu hỏi kiến thức không có code hay quyết định
+  thuần thẩm mỹ.
 ---
 
 # Lean Code: ít mã nhất, chất lượng cao nhất
@@ -194,6 +195,9 @@ def load_port(env):
 - Thao tác lặp lại được (retry) phải idempotent, hoặc có cơ chế chống trùng.
 - Giải phóng tài nguyên đúng cách (`with`, `defer`, `finally`, `using`).
 - Lỗi mang đủ ngữ cảnh để chẩn đoán. Chỉ bắt lỗi ở tầng biết cách xử lý thật.
+- Lỗi mà người dùng cuối có thể gặp (thiếu file, nhập sai, mất mạng): in một
+  dòng dễ hiểu kèm cách khắc phục rồi thoát với mã lỗi, không ném traceback trần.
+  Lỗi lập trình (bug, trạng thái bất khả thi): để nổ to kèm stack trace.
 - Với thao tác nhiều bước, quyết định rõ điều gì xảy ra nếu hỏng giữa chừng.
 
 ### 3. Bảo mật
@@ -269,14 +273,27 @@ Khi nhận xét, chỉ ra vấn đề kèm đề xuất cụ thể và ước l�
 
 ## Khi nguyên tắc xung đột
 
-- **Người dùng chỉ định rõ** thư viện, kiến trúc hoặc phong cách: làm theo.
-  Có thể nêu một câu về phương án gọn hơn, rồi tiếp tục.
+- **Người dùng chỉ định rõ** thư viện, kiến trúc, phong cách, hoặc thêm tham
+  số, option, hook "phòng hờ": góp ý đúng một lần (một câu, nêu phương án gọn
+  hơn và lý do), rồi **làm theo**. Nếu họ khẳng định lại thì làm luôn, thêm một
+  comment ngắn ghi lý do tồn tại của phần đó. Đừng từ chối toàn bộ và đừng tranh
+  luận lần hai. Chỉ việc phá bốn thứ không cắt mới đổi quy tắc này.
 - **Bốn thứ không cắt** thắng mọi yêu cầu rút gọn.
 - **Convention của project** thắng sở thích cá nhân.
 - **Hiệu năng**: chỉ đánh đổi sự đơn giản khi đã đo được vấn đề thật, và ghi
   comment lý do cùng số liệu.
 - **Code legacy**: không "dọn" lan man ngoài phạm vi yêu cầu. Chỉ chạm vào thứ
   đang sửa, để lại chỗ sạch hơn một chút.
+
+## Phối hợp với skill khác
+
+Khi nhiều skill cùng khớp một yêu cầu, thứ tự là: **stack-autopilot** (chọn công
+nghệ, chỉ khi dự án chưa có stack) → **de-slop** (quyết định thị giác của giao
+diện) → **lean-code** (code bên trong). Skill đứng sau không lật quyết định của
+skill đứng trước. Không skill nào được lật ràng buộc không thương lượng của skill
+khác: bốn thứ không cắt ở đây và sàn chất lượng của de-slop cùng được giữ
+(accessibility trùng nhau thì giữ yêu cầu chặt hơn). Dự án đã có stack thì lean-code
+làm việc trực tiếp, không cần chờ ai.
 
 ## Danh sách kiểm tra cuối
 
