@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Tính tỉ lệ tương phản WCAG 2.x giữa màu chữ và một hay nhiều màu nền.
 
-Dùng:  python contrast.py <chữ> <nền> [<nền khác> ...]
+Dùng:  python contrast.py '<chữ>' '<nền>' ['<nền khác>' ...]
+(Bọc mã màu bằng nháy đơn: trên shell dấu # bắt đầu một comment.)
 
 Nhiều nền (ví dụ các điểm dừng của một gradient): in từng cặp và cặp tệ nhất.
 Màu viết dạng #rgb, #rrggbb hoặc #rrggbbaa. Màu có alpha được trộn lên nền
@@ -47,9 +48,14 @@ def mark(ok):
 
 
 def main(argv):
-    if len(argv) < 3 or argv[1] in ("-h", "--help"):
+    if len(argv) > 1 and argv[1] in ("-h", "--help"):
         print(__doc__)
-        return 0 if len(argv) > 1 else 1
+        return 0
+    if len(argv) < 3:
+        print("Thiếu tham số: cần ít nhất một màu chữ và một màu nền.\n"
+              "Trên shell, bọc mã màu bằng nháy đơn vì dấu # mở comment:\n"
+              "  python contrast.py '#1a1a1a' '#faf7f0'", file=sys.stderr)
+        return 2
     try:
         fg_rgb, fg_a = parse(argv[1])
         bgs = []
